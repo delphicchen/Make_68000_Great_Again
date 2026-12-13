@@ -1,7 +1,7 @@
 # Bill of Materials — 68k nano (PGA-68 / 4-layer edition)
 
 Generated from the actual footprints in the current board **`68000sbc.kicad_pcb`**
-(the re-placed, re-routed v2 layout). Board: **4-layer, 127.0 × 97.25 mm**, all
+(the v3 layout, rebuilt from the original upstream board). Board: **4-layer, 127.0 × 90.8 mm**, all
 parts **through-hole (THT)** — hand-solderable.
 
 > This BOM supplements the original `bom.txt` / `README.original.md`. The
@@ -79,20 +79,29 @@ original BOM (Jameco / Mouser), where available.
 | U5, U7 | DIP-28 (600 mil / wide) | 2 |
 | U8 | DIP-40 (600 mil / wide) | 1 |
 | X1/X2 | DIP-14 or DIP-8 (optional — oscillator can be soldered) | 1 |
-| **U3** | **PGA-68 socket** (specialty part, optional — solder directly if unavailable) | 1 |
+| **U3** | **PGA-68 socket, 10 × 10 grid** — see note below | 1 |
 
 > For U5/U7 (EEPROM), if you reflash often, use a **ZIF-28 socket** (Jameco 102745
-> / Aries 28-526-10). A PGA-68 socket for U3 is a specialty item; soldering the CPU
-> directly avoids it.
+> / Aries 28-526-10).
+>
+> **U3 PGA-68 socket.** The 68000's PGA-68 uses a **10 × 10 grid**: both outer rings
+> fully populated (64 positions) plus one pin at each inner corner of the third ring
+> (C3, C8, H3, H8). LCSC stocks Preci-Dip 68-position PGA sockets — buy only a part
+> whose number has **`-068-10-`** (10 × 10), e.g. 514-87-068-10-001117 (C7186360) or
+> 550-80-068-10-061101 (C5512613); `-068-11-` (11 × 11) and `-068-09-` (9 × 9) will not
+> fit. Check the socket drawing against the pattern above before ordering.
+> **Guaranteed-fit alternative:** 2.54 mm dual-row machine-pin (round-hole) female
+> headers — 2 × 2×10 (top/bottom two rows), 2 × 2×6 (left/right sides) and 4 single
+> pins for the inner corners. The footprint's 0.9 mm holes take either.
 
 ## G. The PCB itself
 
 | Item | Spec |
 |------|------|
 | Layers | **4** — F.Cu signal / In1.Cu GND plane / In2.Cu VCC plane / B.Cu signal |
-| Size | 127.0 × 97.25 mm |
-| Trace / via | 0.254 mm trace; 0.69 / 0.33 mm via (both standard-process at JLCPCB) |
-| Order | Export Gerbers + drill → fab as a **4-layer** board |
+| Size | 127.0 × 90.8 mm (same outline as the original 68k nano) |
+| Trace / via | 0.254 mm signal / 0.6 mm power trace, 0.2 mm clearance; 0.6 / 0.3 mm via (all JLCPCB standard process) |
+| Order | Gerbers + drill are pre-built: `../v3_work/68k-nano_PGA68_v3_JLCPCB.zip` → fab as a **4-layer**, 1.6 mm board |
 
 ## H. Buying checklist
 
@@ -100,7 +109,7 @@ original BOM (Jameco / Mouser), where available.
 2. **Buy only one oscillator**, and prefer **≤10 MHz** to keep the RC10 in spec
    (the design currently marks 12 MHz, which is overclocking).
 3. **Sockets:** all seven DIP ICs use socket-variant footprints — buy the sockets
-   too. The U3 PGA-68 socket is optional.
+   too. For U3, buy a **10 × 10** PGA-68 socket or use machine-pin strips (see §F).
 4. **J4 is 2.00 mm pitch** (everything else is 2.54 mm) — don't buy the wrong header.
 5. **Optional:** J3 (RTC), J5/J6 (expansion headers), and a CF↔IDE adapter, as needed.
 6. Peripherals mentioned by the original BOM: SparkFun DeadOn RTC BOB-10160;
@@ -119,10 +128,12 @@ The DIP-64 → PGA-68 conversion was verified end-to-end:
   bottom view); the 10×10 grid and the four NC pads (A1, J4, K1, K10) match
   exactly, with the correct bottom-view→top-view mirror. See `PGA68/verify_pins.py`
   and `PGA68/pin_mapping_DIP64_to_PGA68.md`.
-- **DRC (KiCad 9):** 0 unconnected pads, 0 shorts, 0 clearance violations, 0
-  footprint errors. The remaining 14 violations are non-electrical and do not block
-  fabrication — courtyard overlaps (decoupling caps/resistors hugging their ICs)
-  and a solder-mask web between adjacent different-net pads on connector J1.
+- **DRC (KiCad 9, v3, JLCPCB rules — 0.2 mm clearance, 0.3 mm copper-to-edge,
+  0.5 mm hole-to-hole):** 0 unconnected, 0 shorts, 0 clearance / edge / hole
+  violations. The rest are non-electrical items inherited from the original board
+  (small silkscreen text, courtyard overlaps from caps inside sockets, J1 USB
+  connector silk and solder-mask web, the overlapping X1/X2 alternate footprints).
+- **Planes are solid:** no signal track on In1.Cu (GND) or In2.Cu (VCC).
 
 ---
-*Generated 2026-06-20 from the v2 PCB (49 footprints) and `bom.txt`.*
+*Generated 2026-06-20 from the v2 PCB and `bom.txt`; updated 2026-12-13 for the v3 layout.*
