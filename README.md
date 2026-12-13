@@ -13,6 +13,12 @@ physical board layout; the schematic netlist is unchanged.**
 > ⚠️ This is an unofficial derivative and is **not affiliated with, nor endorsed
 > by, the original author.**
 
+![v3 board — all four copper layers, x-ray view](PGA68/showcase/68k-nano_v3_xray.png)
+
+▶ **[Promo video (54 s): placement → ratsnest → autoroute → planes → DRC](PGA68/showcase/68k-nano_promo.mp4)**
+· [layer-by-layer view](PGA68/showcase/68k-nano_v3_layers.png)
+· [3D render](PGA68/showcase/68k-nano_v3_3d.png)
+
 ---
 
 ## What this fork changes
@@ -49,6 +55,7 @@ physical board layout; the schematic netlist is unchanged.**
 | `verify_pins.py` | Pin-by-pin verification (netlist + datasheet placement) |
 | `v3_佈局報告.md` | **v3** layout report — why it was redone, what changed, verification, JLCPCB order settings |
 | `4層佈線完成報告.md` | v1/v2 routing report (superseded by v3) |
+| `showcase/` | v3 board images (x-ray, per-layer, 3D render) and the promo video |
 | `convert_4layer.py`, `import_ses_4l.py`, `add_pours.py`, `maze_route_6.py`, `rebuild_pga_pcb.py` | The conversion / routing scripts |
 | `顯示器擴充指南.md` | Adding a display (ESP32/FabGL serial terminal, or a bus video card) |
 | `設計隨筆.md` | Design notes (compute-power irony, "smart peripheral" philosophy) |
