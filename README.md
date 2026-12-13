@@ -15,7 +15,7 @@ physical board layout; the schematic netlist is unchanged.**
 
 ![v3 board — all four copper layers, x-ray view](PGA68/showcase/68k-nano_v3_xray.png)
 
-▶ **[Promo video (54 s): placement → ratsnest → autoroute → planes → DRC](PGA68/showcase/68k-nano_promo.mp4)**
+▶ **[Promo video (55 s): placement → ratsnest → autoroute → planes → DRC](PGA68/showcase/68k-nano_promo.mp4)**
 · [layer-by-layer view](PGA68/showcase/68k-nano_v3_layers.png)
 · [3D render](PGA68/showcase/68k-nano_v3_3d.png)
 
