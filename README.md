@@ -15,7 +15,7 @@ physical board layout; the schematic netlist is unchanged.**
 
 ![v3 board — all four copper layers, x-ray view](PGA68/showcase/68k-nano_v3_xray.png)
 
-▶ **[Promo video (82 s): 68000 history → Claude's role → layout process → v2 vs v3 → final board](PGA68/showcase/68k-nano_promo.mp4)**
+▶ **[Promo video (1:48, narrated in Mandarin): 68000 history → Claude's role → layout process → v2 vs v3 → final board](PGA68/showcase/68k-nano_promo.mp4)**
 · [layer-by-layer view](PGA68/showcase/68k-nano_v3_layers.png)
 · [3D render](PGA68/showcase/68k-nano_v3_3d.png)
 
