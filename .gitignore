@@ -16,3 +16,6 @@ gerbers/
 *.backup*
 68000sbc-backups/
 *.kicad_prl
+
+# v4: prebuilt 10 MHz ROM images are deliverables (vasm source is no longer public)
+!v4_smd/firmware_10MHz/*.bin
