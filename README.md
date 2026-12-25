@@ -15,7 +15,7 @@ physical board layout; the schematic netlist is unchanged.**
 
 ![v3 board — all four copper layers, x-ray view](PGA68/showcase/68k-nano_v3_xray.png)
 
-▶ **[Promo video (3:22, narrated in Mandarin): 68000 history → Claude's role → v3 layout → v2 vs v3 → parts check → v4 SMD re-layout → v5 (HDMI + USB keyboard, RP2350A) layout → assembled v5 board](PGA68/showcase/68k-nano_promo.mp4)**
+▶ **Promo video: [Mandarin (4:11)](PGA68/showcase/68k-nano_promo.mp4) · [English (4:34)](PGA68/showcase/68k-nano_promo_en.mp4)**: 68000 history → Claude's role → v3 layout → v2 vs v3 → parts check → v4 SMD re-layout → v5 (HDMI + USB keyboard + microSD, RP2350A) layout → 3D orbit → mock-up of the finished computer → v3 → v4 → v5
 · [layer-by-layer view](PGA68/showcase/68k-nano_v3_layers.png)
 · [3D render (v3 bare board)](PGA68/showcase/68k-nano_v3_3d.png)
 · [3D render (v4, assembled)](PGA68/showcase/68k-nano_v4_3d.png)
@@ -79,7 +79,7 @@ can be assembled by JLCPCB; you only insert the CPU and two programmed ROMs.
 | `verify_pins.py` | Pin-by-pin verification (netlist + datasheet placement) |
 | `v3_佈局報告.md` | **v3** layout report — why it was redone, what changed, verification, JLCPCB order settings |
 | `4層佈線完成報告.md` | v1/v2 routing report (superseded by v3) |
-| `showcase/` | v3 board images (x-ray, per-layer, 3D render), the assembled v4 3D render, and the promo video |
+| `showcase/` | v3 board images (x-ray, per-layer, 3D render), the assembled v4 3D render, and the promo videos (Mandarin and English) |
 | `convert_4layer.py`, `import_ses_4l.py`, `add_pours.py`, `maze_route_6.py`, `rebuild_pga_pcb.py` | The conversion / routing scripts |
 | `顯示器擴充指南.md` | Adding a display (ESP32/FabGL serial terminal, or a bus video card) |
 | `設計隨筆.md` | Design notes (compute-power irony, "smart peripheral" philosophy) |
